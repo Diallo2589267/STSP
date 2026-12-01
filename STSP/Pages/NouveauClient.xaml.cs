@@ -1,4 +1,6 @@
 namespace STSP.Pages;
+using STSP.Models;
+using STSP.Services;
 
 public partial class NouveauClient : ContentPage
 {
@@ -9,6 +11,7 @@ public partial class NouveauClient : ContentPage
 
     private void btnEnregistrer_Clicked(object sender, EventArgs e)
     {
+        
 
     }
 }

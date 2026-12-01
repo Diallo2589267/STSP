@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using STSP.Pages;
+using STSP.Services;
 
 namespace STSP
 {
@@ -8,6 +9,7 @@ namespace STSP
         public App()
         {
             InitializeComponent();
+            ConfigurerBD: ServiceBD.ConfigurerBD();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

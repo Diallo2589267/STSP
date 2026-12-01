@@ -11,7 +11,7 @@
         <Entry Placeholder="" x:Name="txtNomUtilisateur" />
         <Label Text="Mot de passe" Style="{StaticResource LoginControlHead}" />
         <Entry Placeholder="" x:Name="txtMotDePasse" />
-        <Button Text="Créer compte" x:Name="btnCreerCompte" />
+        <Button Text="Créer compte" x:Name="btnCreerCompte" Clicked="btnCreerCompte_Clicked"/>
     </VerticalStackLayout>
 
 </ContentPage>
