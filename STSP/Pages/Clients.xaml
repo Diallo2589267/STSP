@@ -8,4 +8,46 @@
         <ToolbarItem Text="+" Clicked="ToolbarItem_Clicked" />
     </ContentPage.ToolbarItems>
 
+    <CollectionView x:Name="listeClients">
+        <CollectionView.EmptyView>
+            <VerticalStackLayout>
+                <Label Text="Aucun client, veuillez synchroniser avec le serveur" Style="{StaticResource CollectionVide}" />
+            </VerticalStackLayout>
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+
+                <SwipeView>
+                    <SwipeView.RightItems>
+                        <SwipeItems>
+                            <SwipeItem Text="Modifier" Invoked="SwipeRightItem_Invoked" BackgroundColor="{StaticResource Red}" />
+                        </SwipeItems>
+                    </SwipeView.RightItems>
+                    <SwipeView.LeftItems>
+                        <SwipeItems>
+                            <SwipeItem Text="Appeler" Invoked="SwipeLeftItem_Invoked" BackgroundColor="{StaticResource Gray500}" />
+                        </SwipeItems>
+                    </SwipeView.LeftItems>
+                    <ContentView Margin="10, 5, 10, 0">
+                        <Border Padding="5">
+                            <VerticalStackLayout>
+                                <Label>
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="Nom" />
+                                            <Binding Path="Prenom" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding Adresse}" Style="{StaticResource ContentSubHead}" />
+                                <Label Text="{Binding NumeroTelephone}" Style="{StaticResource ContentBody}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </ContentView>
+                </SwipeView>
+
+
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

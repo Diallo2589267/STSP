@@ -7,8 +7,16 @@
     <ScrollView>
         <VerticalStackLayout>
             <Label Text="Client" Style="{StaticResource SectionHead}" />
+
             <Picker x:Name="pikClients" Title="Choisir un client" SelectedIndexChanged="pikClients_SelectedIndexChanged">
+                <Picker.ItemDisplayBinding>
+                    <MultiBinding StringFormat="{}{0} {1}">
+                        <Binding Path="Nom" />
+                        <Binding Path="Prenom" />
+                    </MultiBinding>
+                </Picker.ItemDisplayBinding>
             </Picker>
+
             <Label Text="Adresse" x:Name="lblAdresse" Style="{StaticResource ContentSubHead}" />
             <Label Text="#Téléphone" x:Name="lblTelephone" Style="{StaticResource ContentSubHead}" />
             <Label Text="Détails demande" Style="{StaticResource SectionHead}" />
